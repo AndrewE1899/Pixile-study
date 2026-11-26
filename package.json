@@ -1,0 +1,21 @@
+{
+  "name": "pixile-study",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server/local.js",
+    "start": "node server/local.js",
+    "test": "node --test",
+    "build": "node server/build.js"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "ical.js": "^2.2.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "happy-dom": "^21.0.4"
+  }
+}
