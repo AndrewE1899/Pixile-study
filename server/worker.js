@@ -1,7 +1,9 @@
 import { api, refreshImports } from "./api.js";
+import {auth,studyOwner} from "./auth.js";
 export default {
   async fetch(request, env, ctx) {
     const path = new URL(request.url).pathname;
+    if(path.startsWith("/auth/"))return auth(request,env);
     if (path.startsWith("/api/")) {
       if (
         path === "/api/imports" &&
@@ -12,7 +14,7 @@ export default {
       return api(
         request,
         env.DB,
-        request.headers.get("oai-authenticated-user-id"),
+        await studyOwner(request,env),
       );
     }
     const asset = PIXILE_ASSETS[path === "/" ? "/index.html" : path];

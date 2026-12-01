@@ -184,6 +184,7 @@ async function init() {
       revision = r.revision;
     }
   } catch (e) {
+    if(e.status===401){root.innerHTML='<section class="card" style="max-width:420px;margin:12vh auto"><h1>Pixile Study</h1><p class="subline">Sign in to open your study workspace.</p><a class="btn primary" href="https://study.pixile.co/auth/pixile/start?return_to='+encodeURIComponent(location.pathname+location.search+location.hash)+'">Sign in with Pixile Account</a></section>';return}
     if (!cached || e.status) {
       root.innerHTML =
         empty(e.message) +
@@ -1324,6 +1325,7 @@ function settings() {
   return (
     '<div class="sectionStack"><section class="card">' +
     head("Account and preferences") +
+    '<a class="btn" href="/auth/pixile/link">Link Pixile Account</a>' + button("pixileLogout","Sign out of Pixile Study") + '' +
     '<div class="scheduleitem"><b class="grow">Student name</b>' +
     button("profile", S.name) +
     '</div><div class="scheduleitem"><b class="grow">Appearance</b>' +
@@ -1819,6 +1821,7 @@ async function action(value) {
   const [a, b, ...rest] = value.split(":"),
     id = rest.join(":");
   switch (a) {
+    case "pixileLogout": { if(dirty||syncing)return toast("Wait for workspace changes to sync before signing out.");const form=document.createElement("form");form.method="POST";form.action="/auth/logout";document.body.append(form);form.submit();return }
     case "retry":
       return init();
     case "close":
